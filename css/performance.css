@@ -1,0 +1,41 @@
+/* ============================
+   PERFORMANCE OPTIMIZATIONS
+   ============================ */
+
+/* Critical Above-the-Fold CSS */
+.critical-css {
+    /* Styles that are needed for immediate page rendering */
+}
+
+/* Image Optimization */
+img {
+    max-width: 100%;
+    height: auto;
+    loading: lazy;
+}
+
+/* Font Loading Optimization */
+@font-face {
+    font-family: 'CustomFont';
+    src: url('../fonts/customfont.woff2') format('woff2'),
+         url('../fonts/customfont.woff') format('woff');
+    font-display: swap; /* Show fallback first, then swap */
+}
+
+/* CSS Minification Ready */
+.product-card,.category-nav,.footer-content{transition:all .3s ease}
+
+/* Reduce Layout Shifts */
+.reserved-space {
+    aspect-ratio: 1 / 1;
+    background: #f0f0f0;
+}
+
+/* Optimize Animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

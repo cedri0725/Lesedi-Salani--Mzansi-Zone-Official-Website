@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Mzansi Zone</title>
+  <!-- Corrected CSS paths to go back to root -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/extras.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .privacy-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .privacy-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .privacy-hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .policy-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .policy-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-left: 5px solid #25D366;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .policy-card h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .policy-card h2 i {
+      color: #25D366;
+      font-size: 1.8rem;
+    }
+
+    .policy-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .policy-card li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ecf0f1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .policy-card li:last-child {
+      border-bottom: none;
+    }
+
+    .policy-card li i {
+      color: #25D366;
+      font-size: 1.2rem;
+    }
+
+    .security-badge {
+      background: linear-gradient(135deg, #25D366, #3dfd02);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+
+    .contact-cta {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem;
+      border-radius: 15px;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-cta h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      color: #667eea;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-cta a:hover {
+      transform: translateY(-3px);
+    }
+
+    .last-updated {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .policy-card {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .policy-card:nth-child(1) { animation-delay: 0.1s; }
+    .policy-card:nth-child(2) { animation-delay: 0.2s; }
+    .policy-card:nth-child(3) { animation-delay: 0.3s; }
+    .policy-card:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .privacy-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .policy-card {
+        padding: 1.5rem;
+      }
+      
+      .contact-cta {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <!-- Corrected image path -->
+      <img src="../../images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header">
+    </h1>
+    <nav>
+      <ul>
+        <!-- Corrected navigation paths -->
+        <li><a href="../../home.html">Home</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../services.html">Services</a></li>
+        <li><a href="../../products.html">Products</a></li>
+        <li><a href="../../enquiry.html">Enquiry</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="privacy-hero">
+      <h1><i class="fas fa-shield-alt"></i> Privacy Policy</h1>
+      <p>Your trust means everything to us. Learn how we protect and respect your personal information.</p>
+    </section>
+
+    <div class="policy-container">
+      <div class="last-updated">
+        <i class="fas fa-clock"></i> Last updated: November 2025
+      </div>
+
+      <!-- Information Collection -->
+      <div class="policy-card">
+        <h2><i class="fas fa-database"></i> Information We Collect</h2>
+        <p>We believe in transparency. Here's what we collect to serve you better:</p>
+        <ul>
+          <li><i class="fas fa-user-check"></i> Name and contact information</li>
+          <li><i class="fas fa-map-marker-alt"></i> Shipping and billing address</li>
+          <li><i class="fas fa-credit-card"></i> Secure payment information</li>
+          <li><i class="fas fa-history"></i> Order history and preferences</li>
+          <li><i class="fas fa-shopping-cart"></i> Shopping behavior and interests</li>
+        </ul>
+      </div>
+
+      <!-- How We Use Information -->
+      <div class="policy-card">
+        <h2><i class="fas fa-cogs"></i> How We Use Your Information</h2>
+        <p>Your information helps us create amazing experiences for you:</p>
+        <ul>
+          <li><i class="fas fa-box-open"></i> Process and fulfill your orders seamlessly</li>
+          <li><i class="fas fa-headset"></i> Provide exceptional customer support</li>
+          <li><i class="fas fa-bell"></i> Send order confirmations and updates</li>
+          <li><i class="fas fa-chart-line"></i> Improve our products and services</li>
+          <li><i class="fas fa-gift"></i> Personalize your shopping experience</li>
+        </ul>
+      </div>
+
+      <!-- Data Security -->
+      <div class="policy-card">
+        <h2><i class="fas fa-lock"></i> Data Security</h2>
+        <div class="security-badge">
+          <i class="fas fa-shield-check"></i> Your Data is Protected
+        </div>
+        <p>We implement enterprise-level security measures to protect your personal information:</p>
+        <ul>
+          <li><i class="fas fa-shield-alt"></i> SSL encryption on all transactions</li>
+          <li><i class="fas fa-fire"></i> Advanced firewall protection</li>
+          <li><i class="fas fa-sync"></i> Regular security updates</li>
+          <li><i class="fas fa-user-shield"></i> Strict access controls</li>
+        </ul>
+        <p>Your trust is our priority, and we treat your data with the utmost care and respect.</p>
+      </div>
+
+      <!-- Your Rights -->
+      <div class="policy-card">
+        <h2><i class="fas fa-user-cog"></i> Your Privacy Rights</h2>
+        <p>You're in control of your information. You have the right to:</p>
+        <ul>
+          <li><i class="fas fa-eye"></i> Access your personal data</li>
+          <li><i class="fas fa-edit"></i> Correct inaccurate information</li>
+          <li><i class="fas fa-trash"></i> Request data deletion</li>
+          <li><i class="fas fa-ban"></i> Opt-out of marketing communications</li>
+          <li><i class="fas fa-download"></i> Export your data</li>
+        </ul>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="contact-cta">
+        <h3>Questions About Your Privacy?</h3>
+        <p>We're here to help! Reach out to our privacy team anytime.</p>
+        <a href="mailto:mzansishops@gmail.com">
+          <i class="fas fa-envelope"></i>
+          Contact Our Privacy Team
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="modern-footer">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-column">
+          <div class="footer-group">
+            <h4 class="footer-title">
+              <i class="fas fa-link"></i>
+              Quick Links
+            </h4>
+            <ul class="footer-links">
+              <li><a href="../../home.html" class="footer-link">
+                <i class="fas fa-home"></i>
+                Home
+              </a></li>
+              <li><a href="../../about.html" class="footer-link">
+                <i class="fas fa-users"></i>
+                About Us
+              </a></li>
+              <li><a href="../../services.html" class="footer-link">
+                <i class="fas fa-concierge-bell"></i>
+                Services
+              </a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-center">
+          <div class="logo-section">
+            <!-- Corrected logo path -->
+            <img src="../../images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header">
+            <p class="brand-tagline">Your Privacy, Our Priority</p>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="social-section">
+            <h4 class="footer-title">
+              <i class="fas fa-share-alt"></i>
+              Follow Us
+            </h4>
+            <div class="social-icons">
+              <a href="https://wa.me/27736249001" class="social-icon whatsapp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="https://www.facebook.com/mzansi.zone.2024" class="social-icon facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.tiktok.com/@mzansizone55" class="social-icon tiktok" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="copyright">
+            <p>&copy; 2025 <strong>Mzansi Zone</strong>. All Rights Reserved.</p>
+          </div>
+          <div class="legal-links">
+            <!-- Corrected link to stay in current directory -->
+            <a href="privacy.html" class="legal-link">Privacy Policy</a>
+            <span class="separator">•</span>
+            <a href="terms.html" class="legal-link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

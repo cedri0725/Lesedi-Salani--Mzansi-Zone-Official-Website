@@ -1,0 +1,14 @@
+/* TEAM */
+    Founder: Mzansi Zone Team
+    Site: https://www.mzansizone.co.za
+    Location: Musina, Limpopo, South Africa
+
+/* THANKS */
+    Customers: Our valued customers across South Africa
+    Community: Musina business community
+
+/* SITE */
+    Last update: 2024/12/01
+    Standards: HTML5, CSS3, JavaScript
+    Components: jQuery, Leaflet Maps, Font Awesome
+    Software: Visual Studio Code

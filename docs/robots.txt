@@ -1,0 +1,45 @@
+# Mzansi Zone Robots.txt
+User-agent: *
+Allow: /
+
+# SEO-friendly crawling
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://www.mzansizone.co.za/sitemap.xml
+
+# Disallow sensitive areas
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /cgi-bin/
+Disallow: /includes/
+Disallow: /logs/
+
+# Allow important assets
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Block search and filter pages that could create duplicate content
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /*?search=
+
+# Block unnecessary file types
+Disallow: /*.pdf$
+Disallow: /*.doc$
+Disallow: /*.xls$
+
+# Social media crawlers specific rules
+User-agent: FacebookExternalHit
+Allow: /
+Crawl-delay: 1
+
+User-agent: Twitterbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: LinkedInBot
+Allow: /
+Crawl-delay: 1

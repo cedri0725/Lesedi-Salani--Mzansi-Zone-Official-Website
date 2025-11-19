@@ -1,0 +1,631 @@
+/* ============================
+   GLOBAL STYLES
+   Base styles applied across the whole site
+============================ */
+body {
+  font-family: 'Open Sans', Arial, sans-serif; /* Set font */
+  margin: 0;
+  padding: 0;
+  background: #fff;   /* White background */
+  color: #000;        /* Default text color */
+}
+
+header {
+  background: #000;   /* Black header background */
+  color: #fff;        /* White text inside header */
+  padding: 15px 0;    /* Vertical spacing */
+  text-align: center; /* Center logo & nav */
+}
+
+header .logo-header {
+  width: 150px;       /* Fixed logo width */
+}
+
+/* ============================
+   NAVIGATION BAR
+============================ */
+nav ul {
+  list-style: none;      /* Remove bullets */
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;         /* Align items horizontally */
+  justify-content: center;
+  gap: 15px;             /* Space between links */
+}
+
+nav ul li a {
+  color: grey;           /* Default link color */
+  text-decoration: none; /* Remove underline */
+  font-weight: bold;
+  padding: 5px 10px;     /* Add clickable padding */
+  border-radius: 5px;
+  transition: background 0.3s, color 0.3s; /* Smooth hover effect */
+}
+
+/* Hover effect for links */
+nav ul li a:hover {
+  background: #d4f0d4;   /* Light green background */
+  color: black;          /* Text turns black */
+}
+
+/* Active (selected) nav link */
+nav ul li a.active {
+  background: green;
+  color: white;
+}
+
+/* ============================
+   MAIN CONTENT AREA
+============================ */
+main {
+  padding: 20px;
+  max-width: 1000px;     /* Limit line length for readability */
+  margin: auto;          /* Center content */
+  text-align: center;
+}
+
+h2 {
+  color: green;          /* Section headings green */
+  margin-bottom: 15px;
+}
+
+/* ============================
+   CATEGORY GRID (Boxes for sections)
+============================ */
+.category-grid {
+  display: grid;                                /* CSS Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;                                    /* Space between boxes */
+  margin-top: 20px;
+}
+
+.category-box {
+  display: block;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;                        /* Remove underline */
+  transition: all 0.3s ease;                    /* Smooth hover animations */
+}
+
+/* Hover effect for category boxes */
+.category-box:hover {
+  background: #f0fff0;                          /* Light green tint */
+  color: green;
+  transform: translateY(-5px);                  /* Lift upwards */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);        /* Add shadow */
+}
+
+/* ============================
+   PRODUCT GRID (Products page)
+============================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive grid */
+  gap: 20px;
+}
+
+.product-card {
+  background: #f9f9f9;         /* Light background for product */
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;                 /* Full width inside card */
+  height: auto;
+  object-fit: cover;           /* Crop image proportionally */
+  aspect-ratio: 4/5;           /* Consistent image shape */
+  border-radius: 5px;
+}
+
+.product-card h4 {
+  color: green;                /* Product name green */
+  margin: 10px 0 5px;
+}
+
+.product-card p {
+  font-size: 0.95rem;          /* Slightly smaller text */
+  color: #333;
+}
+
+/* ============================
+   FORMS (Contact / Enquiry)
+============================ */
+form {
+  display: flex;
+  flex-direction: column;  /* Stack fields vertically */
+  gap: 10px;
+  max-width: 500px;        /* Limit width */
+  margin: auto;            /* Center form */
+}
+
+input, textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+button {
+  background: green;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: darkgreen;   /* Darker shade on hover */
+}
+
+/* ============================
+   CATEGORY NAVIGATION (Products Page)
+   Extra navigation bar above products
+============================ */
+.category-nav {
+  background: #f2f2f2;     /* Light grey bar */
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: center;
+  margin: 25px 0;          /* Space around nav */
+}
+
+.category-nav a {
+  display: inline-block;
+  margin: 6px;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #333;
+  border: 1px solid #999;
+  border-radius: 5px;
+  background: #e6e6e6;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+/* Hover effect for category nav */
+.category-nav a:hover {
+  background: #ccc;
+  color: #000;
+  transform: translateY(-2px); /* Slight lift */
+}
+
+/* Active category nav item */
+.category-nav a.active {
+  background: green;
+  color: white;
+  border-color: #222;
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer {
+  background: #000;   /* Black footer background */
+  color: white;
+  padding: 20px 10px;
+  text-align: center;
+}
+/* ============================
+   ORGANIZED FOOTER STYLES
+   ============================ */
+
+.modern-footer {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #ffffff;
+  border-top: 3px solid #25D366;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px 20px;
+}
+
+/* Top Section Layout */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+  align-items: start;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Footer Groups */
+.footer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #25D366;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.footer-title i {
+  font-size: 0.9rem;
+  width: 16px;
+}
+
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-link {
+  color: #b0b0b0;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.footer-link:hover {
+  color: #25D366;
+  transform: translateX(3px);
+}
+
+.footer-link i {
+  width: 14px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Center Section */
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Categories Section */
+.categories-section {
+  text-align: center;
+  width: 100%;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.category-link {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.category-link:hover {
+  color: #25D366;
+  border-color: #25D366;
+  background: rgba(37, 211, 102, 0.1);
+}
+
+/* Logo Section */
+.logo-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-tagline {
+  color: #b0b0b0;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Contact Info */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-item i {
+  color: #25D366;
+  font-size: 0.9rem;
+  margin-top: 2px;
+  width: 14px;
+  text-align: center;
+}
+
+.contact-label {
+  display: block;
+  color: #b0b0b0;
+  font-size: 0.8rem;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  display: block;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Social Media Section */
+.social-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.social-icon.whatsapp { background: #25D366; }
+.social-icon.facebook { background: #1877F2; }
+.social-icon.tiktok { background: #000000; }
+.social-icon.email { background: #EA4335; }
+
+.social-icon:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.footer-bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.copyright p {
+  color: #b0b0b0;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.copyright strong {
+  color: #25D366;
+}
+
+.legal-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legal-link {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.3s ease;
+}
+
+.legal-link:hover {
+  color: #25D366;
+}
+
+.separator {
+  color: #666;
+  font-size: 0.7rem;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  
+  .footer-center {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: 20px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 400px;
+    margin: 10px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    padding: 40px 15px 15px;
+  }
+  
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-center {
+    order: -1;
+    margin-bottom: 10px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 300px;
+  }
+  
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    padding: 30px 10px 10px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .footer-column {
+    gap: 25px;
+  }
+  
+  .footer-group {
+    gap: 12px;
+  }
+}
+/* FAQ Accordion Styles */
+.faq-section .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 1.5rem;
+}
+
+.faq-section .accordion.active .accordion-content {
+    max-height: 1000px; /* Large enough for content */
+    padding: 1.5rem;
+}
+
+.faq-section .accordion-header {
+    cursor: pointer;
+}
+
+.faq-section .accordion-header i {
+    transition: transform 0.3s ease;
+}
+
+.faq-section .accordion.active .accordion-header i {
+    transform: rotate(180deg);
+}
+
+/* FAQ Accordion Specific Styles for Enquiry Page */
+#faq .accordion {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+#faq .accordion-header {
+    padding: 1.25rem 1.5rem;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+#faq .accordion-header:hover {
+    background: #e9ecef;
+}
+
+#faq .accordion.active .accordion-header {
+    background: #32cd32;
+    color: white;
+}
+
+#faq .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: white;
+    line-height: 1.6;
+}
+
+#faq .accordion.active .accordion-content {
+    max-height: 1000px;
+    padding: 1.5rem;
+}
+
+#faq .accordion-content p {
+    margin: 0;
+    color: #555;
+}
+
+#faq .accordion.active .accordion-header i {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}

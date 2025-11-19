@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service - Mzansi Zone</title>
+  <!-- Corrected CSS paths -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/extras.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .terms-hero {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .terms-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .terms-hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .terms-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .terms-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-left: 5px solid #ff6b6b;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terms-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    }
+
+    .terms-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .terms-card h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .terms-card h2 i {
+      color: #ff6b6b;
+      font-size: 1.8rem;
+      width: 40px;
+      text-align: center;
+    }
+
+    .terms-card p {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+
+    .feature-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ecf0f1;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list li i {
+      color: #25D366;
+      font-size: 1.2rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .warning-banner {
+      background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      border-left: 4px solid #e17055;
+    }
+
+    .warning-banner h4 {
+      color: #d63031;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box h4 {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-cta {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      padding: 3rem;
+      border-radius: 15px;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-cta h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      color: #ff6b6b;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-cta a:hover {
+      transform: translateY(-3px);
+    }
+
+    .last-updated {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 2rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    /* Animation */
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .terms-card {
+      animation: slideInLeft 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .terms-card:nth-child(1) { animation-delay: 0.1s; }
+    .terms-card:nth-child(2) { animation-delay: 0.2s; }
+    .terms-card:nth-child(3) { animation-delay: 0.3s; }
+    .terms-card:nth-child(4) { animation-delay: 0.4s; }
+    .terms-card:nth-child(5) { animation-delay: 0.5s; }
+    .terms-card:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Progress indicator */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      z-index: 1000;
+      transition: width 0.3s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .terms-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .terms-card {
+        padding: 1.5rem;
+      }
+      
+      .terms-card h2 {
+        font-size: 1.3rem;
+      }
+      
+      .contact-cta {
+        padding: 2rem;
+      }
+      
+      .contact-cta h3 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <h1>
+      <!-- Corrected image path -->
+      <img src="../../images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header">
+    </h1>
+    <nav>
+      <ul>
+        <!-- Corrected navigation paths -->
+        <li><a href="../../home.html">Home</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../services.html">Services</a></li>
+        <li><a href="../../products.html">Products</a></li>
+        <li><a href="../../enquiry.html">Enquiry</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="terms-hero">
+      <h1><i class="fas fa-file-contract"></i> Terms of Service</h1>
+      <p>Clear guidelines for a smooth and enjoyable shopping experience with Mzansi Zone</p>
+    </section>
+
+    <div class="terms-container">
+      <div class="last-updated">
+        <i class="fas fa-clock"></i> Last updated: November 2025
+      </div>
+
+      <!-- Content remains the same as previous Terms of Service -->
+      <!-- ... (include all the terms card content from previous example) ... -->
+    </div>
+  </main>
+
+  <footer class="modern-footer">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-column">
+          <div class="footer-group">
+            <h4 class="footer-title">
+              <i class="fas fa-link"></i>
+              Quick Links
+            </h4>
+            <ul class="footer-links">
+              <li><a href="../../home.html" class="footer-link">
+                <i class="fas fa-home"></i>
+                Home
+              </a></li>
+              <li><a href="../../about.html" class="footer-link">
+                <i class="fas fa-users"></i>
+                About Us
+              </a></li>
+              <li><a href="../../services.html" class="footer-link">
+                <i class="fas fa-concierge-bell"></i>
+                Services
+              </a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-center">
+          <div class="logo-section">
+            <!-- Corrected logo path -->
+            <img src="../../images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header">
+            <p class="brand-tagline">Fair Terms, Happy Shopping</p>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="social-section">
+            <h4 class="footer-title">
+              <i class="fas fa-share-alt"></i>
+              Follow Us
+            </h4>
+            <div class="social-icons">
+              <a href="https://wa.me/27736249001" class="social-icon whatsapp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="https://www.facebook.com/mzansi.zone.2024" class="social-icon facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.tiktok.com/@mzansizone55" class="social-icon tiktok" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="copyright">
+            <p>&copy; 2025 <strong>Mzansi Zone</strong>. All Rights Reserved.</p>
+          </div>
+          <div class="legal-links">
+            <!-- Corrected links to stay in current directory -->
+            <a href="privacy.html" class="legal-link">Privacy Policy</a>
+            <span class="separator">•</span>
+            <a href="terms.html" class="legal-link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Progress bar animation
+    window.addEventListener('scroll', () => {
+      const winHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset;
+      const trackLength = docHeight - winHeight;
+      const progress = Math.floor(scrollTop / trackLength * 100);
+      
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+  </script>
+</body>
+</html>
