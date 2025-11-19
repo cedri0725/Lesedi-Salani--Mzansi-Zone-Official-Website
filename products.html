@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Mzansi Zone | Fragrances, Hair Care, Beauty & Electronics South Africa</title>
+  <meta name="description" content="Browse Mzansi Zone's extensive product catalog featuring premium fragrances, hair care products, beauty accessories, electronics, kitchen supplies, and jewelry in South Africa.">
+  <meta name="keywords" content="products, fragrances South Africa, hair products, beauty accessories, electronics, kitchen supplies, jewelry, toys, Mzansi Zone">
+  <meta name="author" content="Mzansi Zone">
+  <!-- Enhanced Open Graph Tags -->
+  <meta property="og:site_name" content="Mzansi Zone">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:country-name" content="South Africa">
+
+<!-- Enhanced Twitter Cards -->
+  <meta name="twitter:site" content="@MzansiZone">
+  <meta name="twitter:creator" content="@MzansiZone">
+
+<!-- Facebook App ID (if available) -->
+  <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID">
+
+<!-- Instagram Connection -->
+  <link rel="me" href="https://www.instagram.com/your-instagram">
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Products - Mzansi Zone | Quality Goods South Africa">
+  <meta property="og:description" content="Explore our wide range of premium products including fragrances, beauty items, electronics and more">
+  <meta property="og:image" content="images/mzansi_logo.png">
+  <meta property="og:url" content="https://www.mzansizone.co.za/products.html">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extras.css">
+  
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+  <!-- Leaflet Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  
+   <script>
+// Global map functions
+function openGoogleMaps() {
+    window.open('https://maps.google.com?q=11+Klaff+Ave+Musina+South+Africa', '_blank');
+}
+
+function openWaze() {
+    window.open('https://waze.com/ul?q=11%20Klaff%20Ave%2C%20Musina%2C%20South%20Africa&navigate=yes', '_blank');
+}
+</script>
+
+<!-- JavaScript -->
+<script src="js/cart.js"></script>
+<script src="js/interactive.js"></script>
+<script src="js/load-more-fix.js"></script>
+<script src="js/maps-fix.js"></script>
+<script src="js/performance.js"></script>
+<script src="js/auth.js"></script>
+ <!-- Google Sign-In API -->
+<meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+</head>
+  <style>
+    /* ===== Inline Styles for Modals and Product Cards ===== */
+    #cart-container, #qty-modal { 
+      display: none; 
+      position: fixed; 
+      top: 50%; left: 50%; 
+      transform: translate(-50%, -50%); 
+      background: #fff; 
+      padding: 20px; 
+      border: 1px solid #ccc; 
+      z-index: 100; 
+      max-width: 300px; 
+      width: 90%; 
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Shopping cart icon fixed to top-right corner */
+    #cart-icon { 
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      cursor: pointer; 
+      font-size: 30px; 
+      z-index: 99;
+      background: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Quantity modal layout */
+    .qty-box { text-align: center; }
+    .qty-controls { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 10px; 
+      margin: 10px 0; 
+    }
+
+    /* Product listing layout */
+    .product-swipe-container { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 20px; 
+      justify-content: center; 
+      margin-top: 20px; 
+    }
+
+    /* Product card design */
+    .product-card { 
+      border: 1px solid #ddd; 
+      padding: 10px; 
+      text-align: center; 
+      width: 220px; 
+      border-radius: 8px;
+    }
+
+    .add-cart-btn {
+      background: #05ca05;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .add-cart-btn:hover {
+      background: #02af14;
+    }
+
+    .search-container {
+      margin: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    #search {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    #search-btn {
+      padding: 10px 20px;
+      background: #05ca05;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #search-btn:hover {
+      background: #088802;
+    }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px;
+      justify-content: center;
+    }
+
+    .category-nav a {
+      padding: 8px 16px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .category-nav a.active {
+      background: #10a003;
+      color: white;
+    }
+
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #checkout-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    #clear-cart-btn, #close-cart-btn {
+      background: #dc3545;
+      color: white;
+    }
+
+    #qty-done {
+      background: #28a745;
+      color: white;
+    }
+
+    #qty-cancel {
+      background: #6c757d;
+      color: white;
+    }
+
+    #plus, #minus {
+      background: #007bff;
+      color: white;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1><img src="images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header"></h1>
+    <nav>
+      <!-- Main navigation menu -->
+      <ul>
+        <!-- Links to all pages, "active" highlights the current one -->
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="enquiry.html">Enquiry</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <h2>Our Products</h2>
+
+    <!-- Shopping Cart Icon -->
+    <div id="cart-icon">🛒</div>
+
+    <!-- Cart Modal (shows cart items, total & actions) -->
+    <div id="cart-container">
+      <h3>Your Cart</h3>
+      <ul id="cart-items"></ul>
+      <p>Total Items: <span id="total-items">0</span></p>
+      <p>Total Price: R<span id="total-price">0</span></p>
+      <button id="checkout-btn">Checkout</button>
+      <button id="clear-cart-btn">Clear Cart</button>
+      <button id="close-cart-btn">Close</button>
+    </div>
+
+    <!-- Quantity Modal (appears when user adds product to cart) -->
+    <div id="qty-modal">
+      <div class="qty-box">
+        <h4 id="qty-product-name"></h4>
+        <div class="qty-controls">
+          <button id="minus">-</button>
+          <span id="qty-number">1</span>
+          <button id="plus">+</button>
+        </div>
+        <div>
+          <button id="qty-done">Done</button>
+          <button id="qty-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-container">
+      <input type="text" id="search" placeholder="Search products...">
+      <button id="search-btn">Search</button>
+    </div>
+
+    <!-- ===== CATEGORY NAVIGATION ===== -->
+    <div class="category-nav">
+      <!-- Links filter/highlight product sections -->
+      <a href="#all" data-category="all" class="active">All</a>
+      <a href="#fragrances" data-category="fragrances">Fragrances</a>
+      <a href="#hair" data-category="hair">Hair Products & Accessories</a>
+      <a href="#beauty" data-category="beauty">Nails & Beauty Products</a>
+      <a href="#electronics" data-category="electronics">Electronics Gadgets & Watches</a>
+      <a href="#kitchen" data-category="kitchen">Kitchen Stationary</a>
+      <a href="#chains" data-category="chains">Chains & Necklaces</a>
+      <a href="#toys" data-category="toys">Toys & Party Packs</a>
+      <a href="#clothing" data-category="clothing">Clothing & Other Accessories</a>
+      <a href="#toiletry" data-category="toiletry">Toiletry</a>
+    </div>
+<!-- Advanced Filtering Section -->
+<section class="advanced-filters">
+    <h3>Refine Products</h3>
+    <div class="filter-group">
+        <label for="sort-products">Sort By:</label>
+        <select id="sort-products">
+            <option value="name">Name A-Z</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+        </select>
+    </div>
+    
+    <div class="filter-group">
+        <label for="filter-category">Category:</label>
+        <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="fragrances">Fragrances</option>
+            <option value="hair">Hair Products</option>
+            <option value="beauty">Beauty</option>
+            <option value="electronics">Electronics</option>
+        </select>
+    </div>
+    
+    <div class="filter-group">
+        <label for="price-range">Max Price: <span id="price-value">R1000</span></label>
+        <div class="price-range-container">
+            <input type="range" id="price-range" min="10" max="1000" value="1000" step="10">
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Accordion Section -->
+<section class="faq-section">
+    <h3>Frequently Asked Questions</h3>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>What payment methods do you accept?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>We accept the following payment methods:</p>
+            <ul>
+                <li><strong>Cash</strong> - For in-store purchases and cash on delivery</li>
+                <li><strong>Credit/Debit Cards</strong> - Visa, MasterCard, American Express</li>
+                <li><strong>EFT/Bank Transfer</strong> - All major South African banks</li>
+                <li><strong>Mobile Payments</strong> - SnapScan, Zapper</li>
+                <li><strong>WhatsApp Payments</strong> - Direct payment via WhatsApp</li>
+            </ul>
+            <p>All online payments are secured with SSL encryption for your safety.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>What is your return policy?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>We offer a 7-day return policy on all unused products in their original packaging:</p>
+            <ul>
+                <li><strong>Unopened Products</strong>: Full refund within 7 days</li>
+                <li><strong>Defective Products</strong>: Immediate replacement or refund</li>
+                <li><strong>Wrong Items Received</strong>: Free exchange within 7 days</li>
+                <li><strong>Change of Mind</strong>: Store credit within 3 days (unopened items only)</li>
+            </ul>
+            <p><strong>Note:</strong> Perfumes, earrings, and personal care items cannot be returned for hygiene reasons unless defective.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>Do you offer international shipping?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Currently, we only ship within South Africa. Our delivery areas include:</p>
+            <ul>
+                <li><strong>Musina & Surrounding Areas</strong>: Same-day delivery available</li>
+                <li><strong>Limpopo Province</strong>: 1-2 business days</li>
+                <li><strong>Major Cities</strong>: Johannesburg, Pretoria, Cape Town, Durban - 2-3 business days</li>
+                <li><strong>Rest of South Africa</strong>: 3-5 business days</li>
+            </ul>
+            <p>We're working on expanding our international shipping options in the future.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>How long does delivery take?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Delivery times vary based on your location:</p>
+            <ul>
+                <li><strong>Musina Area</strong>: Same-day delivery for orders before 2 PM</li>
+                <li><strong>Within Limpopo</strong>: 1-2 business days</li>
+                <li><strong>Major Cities</strong>: 2-3 business days</li>
+                <li><strong>Remote Areas</strong>: 3-5 business days</li>
+            </ul>
+            <p>You'll receive a tracking number once your order is dispatched. Delivery times may be longer during holiday seasons or promotional periods.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>Are your products authentic and original?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Yes! At Mzansi Zone, we guarantee:</p>
+            <ul>
+                <li><strong>100% Authentic Products</strong> - All items are sourced directly from authorized suppliers</li>
+                <li><strong>Quality Assurance</strong> - Every product is inspected before sale</li>
+                <li><strong>Original Packaging</strong> - Products come in their original, sealed packaging</li>
+                <li><strong>Expiry Dates</strong> - All beauty and personal care items have clear expiry dates</li>
+            </ul>
+            <p>We stand behind the quality of every product we sell. If you receive any item that doesn't meet these standards, we'll replace it immediately.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>Do you offer wholesale or bulk pricing?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Yes, we offer competitive wholesale pricing for:</p>
+            <ul>
+                <li><strong>Businesses & Retailers</strong> - Bulk orders for resale</li>
+                <li><strong>Event Planners</strong> - Party supplies and gift items</li>
+                <li><strong>Salons & Spas</strong> - Beauty and hair care products</li>
+                <li><strong>Corporate Gifts</strong> - Fragrances and luxury items</li>
+            </ul>
+            <p><strong>Minimum Order:</strong> R2,000 for wholesale pricing</p>
+            <p><strong>Discounts:</strong> 15-30% off retail prices depending on order volume</p>
+            <p>Contact our wholesale department at <strong>073 624 9001</strong> or email <strong>mzansishops@gmail.com</strong> for a custom quote.</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>Can I modify or cancel my order?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Order modifications and cancellations are possible under these conditions:</p>
+            <ul>
+                <li><strong>Before Processing</strong>: Full cancellation available within 1 hour of ordering</li>
+                <li><strong>During Processing</strong>: Modifications may be possible - call us immediately at 073 624 9001</li>
+                <li><strong>After Shipping</strong>: Cannot be modified or cancelled</li>
+            </ul>
+            <p><strong>Quick Actions:</strong></p>
+            <ul>
+                <li>Call us within 1 hour: 073 624 9001</li>
+                <li>WhatsApp us immediately with your order number</li>
+                <li>Email: mzansishops@gmail.com (include order number)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>What are your store hours?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Our physical store in Musina is open:</p>
+            <ul>
+                <li><strong>Monday - Saturday</strong>: 7:30 AM - 4:30 PM</li>
+                <li><strong>Sunday</strong>: 8:30 AM - 1:00 PM</li>
+                <li><strong>Public Holidays</strong>: Closed (online orders still accepted)</li>
+            </ul>
+            <p><strong>Online Store:</strong> 24/7 - You can place orders anytime through our website</p>
+            <p><strong>Customer Service:</strong> Available via WhatsApp until 6 PM daily</p>
+            <p><strong>Address:</strong> 11 Klaff Ave, Musina, Limpopo</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>Do you have a loyalty program?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>Yes! Our Mzansi Zone Rewards Program includes:</p>
+            <ul>
+                <li><strong>Points System</strong>: Earn 1 point for every R10 spent</li>
+                <li><strong>Welcome Bonus</strong>: 100 points on your first purchase</li>
+                <li><strong>Birthday Discount</strong>: 15% off during your birthday month</li>
+                <li><strong>Exclusive Offers</strong>: Early access to sales and new products</li>
+                <li><strong>Referral Bonus</strong>: 500 points for every friend who makes a purchase</li>
+            </ul>
+            <p><strong>Reward Tiers:</strong></p>
+            <ul>
+                <li><strong>Bronze</strong> (0-999 points): 5% discount voucher at 500 points</li>
+                <li><strong>Silver</strong> (1000-2499 points): 10% discount + free shipping</li>
+                <li><strong>Gold</strong> (2500+ points): 15% discount + birthday gift + priority support</li>
+            </ul>
+            <p>Sign up in-store or mention "Rewards Program" when ordering online!</p>
+        </div>
+    </div>
+    
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>How do I track my order?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-content">
+            <p>You can track your order through multiple channels:</p>
+            <ul>
+                <li><strong>SMS Updates</strong>: We'll SMS you at each delivery stage</li>
+                <li><strong>WhatsApp Tracking</strong>: Message us on WhatsApp for real-time updates</li>
+                <li><strong>Email Notifications</strong>: Detailed tracking information via email</li>
+                <li><strong>Phone Support</strong>: Call 073 624 9001 during business hours</li>
+            </ul>
+            <p><strong>Tracking Stages:</strong></p>
+            <ol>
+                <li><strong>Order Confirmed</strong>: Payment received and order verified</li>
+                <li><strong>Processing</strong>: Items being prepared for shipping</li>
+                <li><strong>Dispatched</strong>: Order left our warehouse with courier</li>
+                <li><strong>In Transit</strong>: With delivery courier</li>
+                <li><strong>Out for Delivery</strong>: Will be delivered today</li>
+                <li><strong>Delivered</strong>: Successfully delivered to your address</li>
+            </ol>
+        </div>
+    </div>
+</section> 
+
+<!-- Store Locations Map -->
+<section class="store-locations">
+    <h3>Our Store Locations</h3>
+    <div id="store-map"></div>
+</section>
+
+<!-- Load More Button -->
+<button id="load-more" onclick="loadMoreProducts()">
+    <i class="fas fa-spinner" style="display: none;"></i>
+    Load More Products
+</button>
+       <!-- ===== PRODUCT SECTIONS ===== -->
+    <!-- Each section groups related products -->
+  <section id="fragrances" class="product-section fragrances">
+    <h3>Fragrances</h3>
+    <div class="product-swipe-container">
+  <!-- Each product card contains image, name, description & "Add to Cart" -->
+      <div class="product-card" data-name="YARA (Arabic Fragerence)" data-price="250">
+        <img src="images/yara.jpg" alt="YARA (Arabic Fragerence)" class="gallery-image">
+        <h4>YARA (Arabic Fragerence)</h4>
+        <p>R250 - One of the best scent you can find within a perfume.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="KHAMRAH (Arabic Fragerence)" data-price="250">
+        <img src="images/arabic_fragrance.jpg" alt="KHAMRAH (Arabic Fragerence)" class="gallery-image">
+        <h4>KHAMRAH (Arabic Fragerence)</h4>
+        <p>R250 - A good perfume you can get.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="ASAD (Arabic Fragerence)" data-price="250">
+        <img src="images/asad.jpg" alt="ASAD (Arabic Fragerence)" class="gallery-image">
+        <h4>ASAD (Arabic Fragerence)</h4>
+        <p>R250 - One of the best scent you can find within a perfume.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="BURPHRISE (Arabic Fragerence)" data-price="250">
+        <img src="images/burphrise.jpg" alt="BURPHRISE (Arabic Fragerence)" class="gallery-image">
+        <h4>BURPHRISE (Arabic Fragerence)</h4>
+        <p>R250 - A good perfume you can get.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Follow Me (MUSK)" data-price="20">
+        <img src="images/follow_me_perfume.jpg" alt="Follow Me (MUSK)" class="gallery-image">
+        <h4>Follow Me (MUSK)</h4>
+        <p>R20 - Affordable perfume you can trust.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="YARA (Arabic Fragerence)" data-price="250">
+        <img src="images/yara2.jpg" alt="YARA (Arabic Fragerence)" class="gallery-image">
+        <h4>YARA (Arabic Fragerence)</h4>
+        <p>R250 - A good perfume you can get.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Barcat (Mason Eau De Parfum)" data-price="250">
+        <img src="images/barcat_perfume_set.jpg" alt="Barcat (Mason Eau De Parfum)" class="gallery-image">
+        <h4>Barcat (Mason Eau De Parfum)</h4>
+        <p>R250 - BARCAT perfume 4pcs set.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="hair" class="product-section hair">
+    <h3>Hair Products & Accessories</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Hair Food (Black Chic)" data-price="25">
+        <img src="images/black_chic.jpg" alt="Hair Food Black Chic" class="gallery-image">
+        <h4>Hair Food (Black Chic)</h4>
+        <p>R25 - Nourishing and natural hair food.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Hair Clips" data-price="45">
+        <img src="images/hair_clips.jpg" alt="Hair Clips" class="gallery-image">
+        <h4>Hair Clips</h4>
+        <p>R45 - Safe clips for kids and their hair.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+        <div class="product-card" data-name="Perfect Choice Gel (Styling Gel)" data-price="50">
+        <img src="images/styling_gel.jpg" alt="Perfect Choice Gel (Styling Gel)" class="gallery-image">
+        <h4>Perfect Choice Gel (Styling Gel)</h4>
+        <p>R50 - Moisturing therapy.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dark Lovely Relaxer" data-price="55">
+        <img src="images/dark_lovely_relaxer.jpg" alt="Dark Lovely Relaxer" class="gallery-image">
+        <h4>Dark Lovely Relaxer</h4>
+        <p>R55 - Precise Diamon, Dark Lovely Super Relaxer.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Hair Bonding Glue" data-price="10">
+        <img src="images/hair_bonding_glue.jpg" alt="Hair Bonding Glue" class="gallery-image">
+        <h4>Hair Bonding Glue</h4>
+        <p>R10 - Hair bonding glue.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dabur AMILA Hair Oil" data-price="50">
+        <img src="images/amila_hair_oil.jpg" alt="Dabur AMILA Hair Oil" class="gallery-image">
+        <h4>Dabur AMILA Hair Oil</h4>
+        <p>R50 - Hair oil.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Glamour Lace Glue" data-price="40">
+        <img src="images/glamour_lace_glue.jpg" alt="Glamour Lace Glue" class="gallery-image">
+        <h4>Glamour Lace Glue</h4>
+        <p>R40 - The best of the best lace glue.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="beauty" class="product-section beauty">
+    <h3>Nails & Beauty Products</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Gel Polish" data-price="20">
+        <img src="images/gel_polish.jpg" alt="Gel Polish" class="gallery-image">
+        <h4>Gel Polish</h4>
+        <p>R20 - Long-lasting, chip-free gel manicure.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dr Rashel Set" data-price="250">
+        <img src="images/dr_rashel_set.jpg" alt="Dr Rashel Care Set" class="gallery-image">
+        <h4>Dr Rashel Care Set</h4>
+        <p>R250 - Complete skin care collection.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Acrylic Powder" data-price="20">
+        <img src="images/acrylic_powder.jpg" alt="Acrylic Powder" class="gallery-image">
+        <h4>Acrylic Powder</h4>
+        <p>R20 - Benefit if nail powder is that it lasts longer than any other applications.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dr Davey Body Oil" data-price="60">
+        <img src="images/body_oil.jpg" alt="Dr Davey Body Oil" class="gallery-image">
+        <h4>Dr Davey Body Oil</h4>
+        <p>R60 - Nourishes skin, improves collagen, anti-aging.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gentle Magic (The Skincare Serum)" data-price="20">
+        <img src="images/gentle_magic_serum.jpg" alt="Gentle Magic (The Skincare Serum)" class="gallery-image">
+        <h4>Gentle Magic (The Skincare Serum)</h4>
+        <p>R20 - Gentle Magic The Skincare Product gently disinfects skin to protect it from spot-causing germs & bacteria.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Portia M Skin Serum" data-price="160">
+        <img src="images/portia_m_serum.jpg" alt="Portia M Skin Serum" class="gallery-image">
+        <h4>Portia M Skin Serum</h4>
+        <p>R160 - Portia M Marula Skin Serum Oil</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Bramley Tissue Oil" data-price="30">
+        <img src="images/bramley_tissue_oil.jpg" alt="Bramley Tissue Oil" class="gallery-image">
+        <h4>Bramley Tissue Oil</h4>
+        <p>R30 - It helps make brittle nails stronger and nourishes your nails, you can put some tissue oil on your lips to soothe, nourish and hydrate them, adding slight lip gloss effect. Perfect for the winter months</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Portia M Face Cream" data-price="120">
+        <img src="images/portia_m.jpg" alt="Portia M Face Cream" class="gallery-image">
+        <h4>Portia M Face Cream</h4>
+        <p>R120 - Portia M Pomegrante Anti-Aging Cream</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gentle Magic (The Skincare Cream)" data-price="20">
+        <img src="images/gentle_magic_cream.jpg" alt="Gentle Magic (The Skincare Cream)" class="gallery-image">
+        <h4>Gentle Magic (The Skincare Cream)</h4>
+        <p>R20 - Gentle Magic The Skincare Product gently disinfects skin to protect it from spot-causing germs & bacteria.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="DHT Blocker Set" data-price="100">
+        <img src="images/dht_blocker_set.jpg" alt="DHT Blocker Set" class="gallery-image">
+        <h4>DHT Blocker Set</h4>
+        <p>R100 - Package deal a whole care set right here for you.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="electronics" class="product-section electronics">
+    <h3>Electronics Gadgets & Watches</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="3-in-1 Wireless iPhone Charger" data-price="180">
+        <img src="images/wireless_charger.jpg" alt="3-in-1 Wireless iPhone Charger" class="gallery-image">
+        <h4>3-in-1 Wireless iPhone Charger</h4>
+        <p>R180 - Charge phone, watch & AirPods simultaneously.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Yuzex Tactical Gear (Watch)" data-price="300">
+        <img src="images/yuzex_watch.jpg" alt="Yuzex Tactical Gear (Watch)" class="gallery-image">
+        <h4>Yuzex Tactical Gear (Watch)</h4>
+        <p>R300 - Survival tatical watch, with thermometer compass and fire starter.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="iPhone Battery Pack" data-price="250">
+        <img src="images/iphone_battery_pack.jpg" alt="iPhone Battery Pack" class="gallery-image">
+        <h4>iPhone Battery Pack</h4>
+        <p>R250 - Wireless powerbank.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen" class="product-section kitchen">
+    <h3>Kitchen Stationary</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Kitchen Cloths 2pcs" data-price="45">
+        <img src="images/kitchen_cloths.jpg" alt="Kitchen Cloths 2pcs" class="gallery-image">
+        <h4>Kitchen Cloths 2pcs</h4>
+        <p>R45 - Best dishwashing very safe and reusable.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Bamboo Lids" data-price="60">
+        <img src="images/bamboo_lids.jpg" alt="Bamboo Lids" class="gallery-image">
+        <h4>Bamboo Lids</h4>
+        <p>R60 - Safe and reliable materials, BPA & PVC free, dishwasher safe and reusable.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Kitchen Cloths 3pcs" data-price="60">
+        <img src="images/kitchen_rags.jpg" alt="Kitchen Cloths 3pcs" class="gallery-image">
+        <h4>Kitchen Cloths 3pcs</h4>
+        <p>R60 - Best dishwashing very safe and reusable.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Cutting Board" data-price="25">
+        <img src="images/cutting_board.jpg" alt="Cutting Board" class="gallery-image">
+        <h4>Cutting Board</h4>
+        <p>R25 - Best of use to cut veggies, fruits, meat very reliable.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Kitchen Knives Set" data-price="55">
+        <img src="images/knives.jpg" alt="Kitchen Knives Set" class="gallery-image">
+        <h4>Kitchen Knives Set</h4>
+        <p>R55 - A set of sharp quality knives you can get.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Stanley Cup (Small)" data-price="60">
+        <img src="images/stanley_small.jpg" alt="Stanley Cup (Small)" class="gallery-image">
+        <h4>Stanley Cup (Small)</h4>
+        <p>R60 - Get your best multi task flask right here with Stanley.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Stanley Cup (Large)" data-price="90">
+        <img src="images/stanley_large.jpg" alt="Stanley Cup (Large)" class="gallery-image">
+        <h4>Stanley Cup (Large)</h4>
+        <p>R90 - Get your best multi task flask right here with Stanley.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Stanley Cup (Designed)" data-price="160">
+        <img src="images/stanley_style.jpg" alt="Stanley Cup (Designed)" class="gallery-image">
+        <h4>Stanley Cup (Designed)</h4>
+        <p>R160 - Get your best multi task flask right here with Stanley.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="chains" class="product-section chains">
+    <h3>Chains & Necklaces</h3>
+    <div class="product-swipe-container">
+    <div class="product-card" data-name="Gold Chain" data-price="50"> 
+      <img src="images/gold_chain.jpg" alt="Gold Chain" class="gallery-image">
+      <h4>Gold Chain</h4>
+      <p>R50 - Quality and strong.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Heart Necklace" data-price="60"> 
+      <img src="images/heart_necklace.jpg" alt="Heart Necklace" class="gallery-image">
+      <h4>Heart Necklace</h4>
+      <p>R60 - Beauty at its neck perfect for daily wear.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Military Tag & Chain" data-price="80"> 
+      <img src="images/military_tag.jpg" alt="Military Tag & Chain" class="gallery-image">
+      <h4>Military Tag & Chain</h4>
+      <p>R80 - Quality and strong..</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Military Tag Pendant" data-price="45"> 
+      <img src="images/tag_pendant.jpg" alt="Military Tag Pendant" class="gallery-image">
+      <h4>Military Tag Pendant</h4>
+      <p>R45 - Quality and strong.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Silver Chain" data-price="50"> 
+      <img src="images/silver_chain.jpg" alt="Silver Chain" class="gallery-image">
+      <h4>Silver Chain</h4>
+      <p>R50 - Quality and strong..</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Male Pendant" data-price="90"> 
+      <img src="images/male_pendant.jpg" alt="Male Pendant" class="gallery-image">
+      <h4>Male Pendant</h4>
+      <p>R90 - Look fresh for your day.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product-card" data-name="Heart Pendant" data-price="90"> 
+      <img src="images/heart_pendant.jpg" alt="Heart Pendant" class="gallery-image">
+      <h4>Heart Pendant</h4>
+      <p>R90 - Beauty, make-up & necklace.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+   </div>
+  </section> 
+
+    <section id="toys" class="product-section toys">
+    <h3>Toys & Party Packs</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Balloons" data-price="20">
+        <img src="images/balloons.jpg" alt="Balloons" class="gallery-image">
+        <h4>Balloons</h4>
+        <p>R20 - Birthday balloons for you.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Happy Birthday Balloons" data-price="50">
+        <img src="images/birthday_ballons.jpg" alt="Happy Birthday Balloons" class="gallery-image">
+        <h4>Happy Birthday Balloons</h4>
+        <p>R50 - Designed birthday balloons ready for you.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gold Letter Balloons" data-price="30">
+        <img src="images/gold_letter_ballons.jpg" alt="Gold Letter Balloons" class="gallery-image">
+        <h4>Gold Letter Balloons</h4>
+        <p>R30 - Find your name and make the party better with gold letters, all sizes are found.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Silver Letter Balloons" data-price="30">
+        <img src="images/silver_letter_ballons.jpg" alt="Silver Letter Balloons" class="gallery-image">
+        <h4>Silver Letter Balloons</h4>
+        <p>R30 - Find your name and make the party better with silver letters, all sizes are found.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Paper Party Bag" data-price="25">
+        <img src="images/party_gift_bag.jpg" alt="Paper Party Bag" class="gallery-image">
+        <h4>Paper Party Bag</h4>
+        <p>R25 - Safest and cheapest party bag.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gift Bag" data-price="50">
+        <img src="images/gift_bags.jpg" alt="Gift Bag" class="gallery-image">
+        <h4>Gift</h4>
+        <p>R50 - All sizes for party/gift bag.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Smart Book" data-price="160">
+        <img src="images/smart_toys.jpg" alt="Smart Book" class="gallery-image">
+        <h4>Smart Book</h4>
+        <p>R160 - Good for toddlers to test their fast and thinking strength.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Kiddies Sort Puzzle" data-price="80">
+        <img src="images/kids_toys.jpg" alt="Kiddies Sort Puzzle" class="gallery-image">
+        <h4>Kiddies Sort Puzzle</h4>
+        <p>R80 - Good for toddlers to test their fast and thinking strength.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Kiddies Veggies Toy Store" data-price="120">
+        <img src="images/toys.jpg" alt="Kiddies Veggies Toy Store" class="gallery-image">
+        <h4>Kiddies Veggies Toy Store</h4>
+        <p>R120 - Good for toddlers to test their fast and thinking strength.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="clothing" class="product-section clothing">
+    <h3>Clothing & Other Accessories</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Bucket Hat" data-price="40">
+        <img src="images/bucket_hat.jpg" alt="Bucket Hat" class="gallery-image">
+        <h4>Bucket Hat</h4>
+        <p>R40 - Soft and comfortable great for sunny days.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Ambassador Underwear" data-price="40">
+        <img src="images/ambassador_underwear.jpg" alt="Ambassador Underwear" class="gallery-image">
+        <h4>Ambassador Underwear</h4>
+        <p>R40 - 100% cotton, soft and breathable.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Bucket Hat w String" data-price="50">
+        <img src="images/bucket_hat_string.jpg" alt="Bucket Hat w String" class="gallery-image">
+        <h4>Bucket Hat w String</h4>
+        <p>R50 - Soft and comfortable great for sunny days.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <!-- Add more clothing products here -->
+    </div>
+  </section>
+
+  <section id="toiletry" class="product-section toiletry">
+    <h3>Toiletry</h3>
+    <div class="product-swipe-container">
+      <div class="product-card" data-name="Oh So Heavenly Classic Care" data-price="65">
+        <img src="images/oh_so_heavenly_lotion.jpg" alt="Oh So Heavenly Classic Care" class="gallery-image">
+        <h4>Oh So Heavenly Classic Care</h4>
+        <p>R65 - Nourishes skin, best scent, anti-aging.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gentle Magic (The Skincare Soap)" data-price="20">
+        <img src="images/gentle_magic_soap.jpg" alt="Gentle Magic (The Skincare Soap)" class="gallery-image">
+        <h4>Gentle Magic (The Skincare Soap)</h4>
+        <p>R20 - Gentle Magic The Skincare Product gently disinfects skin to protect it from spot-causing germs & bacteria.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Portia M Body Lotion" data-price="60">
+        <img src="images/portia_m_serum.jpg" alt="Portia M Body Lotion" class="gallery-image">
+        <h4>Portia M Body Lotion</h4>
+        <p>R60 - Portia M Marula Skin Oil Body Lotion</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dr Rashel Shower Gel" data-price="75">
+        <img src="images/dr_rashel_shower_gel.jpg" alt="Dr Rashel Shower Gel" class="gallery-image">
+        <h4>Dr Rashel Shower Gel</h4>
+        <p>R75 - Its silky and nourish.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Gentle Magic (The Skincare Lotion)" data-price="20">
+        <img src="images/gentle_magic_lotion.jpg" alt="Gentle Magic (The Skincare Lotion)" class="gallery-image">
+        <h4>Gentle Magic (The Skincare Lotion)</h4>
+        <p>R20 - Gentle Magic The Skincare Product gently disinfects skin to protect it from spot-causing germs & bacteria.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Body Scrub" data-price="45">
+        <img src="images/body_scrub.jpg" alt="Body Scrub" class="gallery-image">
+        <h4>Body Scrub</h4>
+        <p>R45 - If all you use for your skin is a bar of soap and water, than it is time ti step up to give your body and face a special treatment it deserves.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Dr Rashel Essence Soap" data-price="45">
+        <img src="images/dr_rashel_soap.jpg" alt="Dr Rashel Essence Soap" class="gallery-image">
+        <h4>Dr Rashel Essence Soap</h4>
+        <p>R45 - Lighten dark spots, cleanse & nourish skin.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Fasmc Cosmetics (Shampoo Expert)" data-price="45">
+        <img src="images/fasmc_shampoo.jpg" alt="Fasmc Cosmetics (Shampoo Expert)" class="gallery-image">
+        <h4>Fasmc Cosmetics (Shampoo Expert)</h4>
+        <p>R45 - Argan & keratin shampoo.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card" data-name="Veerox Bubble Bath" data-price="50">
+        <img src="images/veerox.jpg" alt="Veerox Bubble Bath" class="gallery-image">
+        <h4>Veerox Bubble Bath</h4>
+        <p>R50 - Sweet, soft, amazing fresh feeling after a warm bath.</p>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+   </div>
+  </section>
+  </main>
+<!-- =======================
+       FOOTER
+  ======================== -->
+<footer class="modern-footer">
+  <div class="footer-content">
+    <!-- Top Section: Categories & Links -->
+    <div class="footer-top">
+      <!-- Left Side: Quick Links & Support -->
+      <div class="footer-column">
+        <div class="footer-group">
+          <h4 class="footer-title">
+            <i class="fas fa-link"></i>
+            Quick Links
+          </h4>
+          <ul class="footer-links">
+            <li><a href="home.html" class="footer-link">
+              <i class="fas fa-home"></i>
+              Home
+            </a></li>
+            <li><a href="about.html" class="footer-link">
+              <i class="fas fa-users"></i>
+              About Us
+            </a></li>
+            <li><a href="services.html" class="footer-link">
+              <i class="fas fa-concierge-bell"></i>
+              Services
+            </a></li>
+            <li><a href="profile.html" class="footer-link">
+               <i class="contact-form"></i>
+              Profile
+            </a></li>
+          </ul>
+        </div>
+
+        <div class="footer-group">
+          <h4 class="footer-title">
+            <i class="fas fa-headset"></i>
+            Support
+          </h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">
+              <i class="fas fa-map-marker-alt"></i>
+              Contact
+            </a></li>
+            <li><a href="enquiry.html" class="footer-link">
+              <i class="fas fa-question-circle"></i>
+              Enquiry
+            </a></li>
+            <li><a href="contact.html" class="footer-link">
+              <i class="fas fa-shipping-fast"></i>
+              Shipping
+            </a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Center: Logo & Categories Above -->
+      <div class="footer-center">
+        <!-- Categories Above Logo -->
+        <div class="categories-section">
+          <h4 class="footer-title">
+            <i class="fas fa-tags"></i>
+            Product Categories
+          </h4>
+          <div class="categories-grid">
+            <a href="products.html#fragrances" class="category-link">Fragrances</a>
+            <a href="products.html#hair" class="category-link">Hair Care</a>
+            <a href="products.html#beauty" class="category-link">Beauty</a>
+            <a href="products.html#electronics" class="category-link">Electronics</a>
+            <a href="products.html#kitchen" class="category-link">Kitchen</a>
+            <a href="products.html#chains" class="category-link">Jewelry</a>
+          </div>
+        </div>
+
+        <!-- Centered Logo -->
+        <div class="logo-section">
+          <img src="images/mzansi_logo.png" alt="Mzansi Zone Logo" class="logo-header">
+          <p class="brand-tagline">Quality Products, Trusted Service</p>
+        </div>
+      </div>
+
+        <!-- Social Media Icons -->
+        <div class="social-section">
+          <h4 class="footer-title">
+            <i class="fas fa-share-alt"></i>
+            Follow Us
+          </h4>
+          <div class="social-icons">
+            <a href="https://wa.me/27736249001" class="social-icon whatsapp" title="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/mzansi.zone.2024" class="social-icon facebook" title="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.tiktok.com/@mzansizone55" class="social-icon tiktok" title="TikTok">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="mailto:mzansishops@gmail.com" class="social-icon email" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="copyright">
+          <p>&copy; 2025 <strong>Mzansi Zone</strong>. All Rights Reserved.</p>
+        </div>
+        <div class="legal-links">
+          <a href="js/security/privacy.html" class="legal-link">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="js/security/terms.html" class="legal-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Leaflet Maps JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// Temporary debug
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== FAQ DEBUG INFO ===');
+    console.log('FAQ elements found:', document.querySelectorAll('.accordion').length);
+    console.log('FAQ headers found:', document.querySelectorAll('.accordion-header').length);
+    console.log('FAQ content found:', document.querySelectorAll('.accordion-content').length);
+    
+    // Test if jQuery is working
+    if (window.jQuery) {
+        console.log('jQuery is loaded');
+        console.log('jQuery FAQ elements:', $('.accordion').length);
+    } else {
+        console.log('jQuery NOT loaded');
+    }
+    
+    // Force open first FAQ after 3 seconds
+    setTimeout(() => {
+        console.log('Forcing first FAQ open...');
+        const firstAccordion = document.querySelector('.accordion');
+        if (firstAccordion) {
+            firstAccordion.classList.add('active');
+            const content = firstAccordion.querySelector('.accordion-content');
+            if (content) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                console.log('First FAQ forced open - content height:', content.scrollHeight);
+            }
+        }
+    }, 3000);
+});
+</script>
+</body>
+</html>

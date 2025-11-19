@@ -1,0 +1,190 @@
+<!-- ============================================= -->
+<!-- SECURITY HEADERS CONFIGURATION -->
+<!-- Mzansi Zone E-Commerce Security Enhancement -->
+<!-- ============================================= -->
+
+<!-- 
+PURPOSE: These HTTP security headers protect against common web vulnerabilities,
+         enhance user privacy, and prevent malicious attacks on your e-commerce site.
+
+IMPLEMENTATION:
+- Apache: Add to .htaccess file in website root directory
+- Nginx: Add to server configuration block
+- Cloudflare: Can be set in dashboard under "Security" > "WAF" > "Settings"
+
+TESTING: 
+1. Visit securityheaders.com to test your site
+2. Use browser DevTools (F12) > Network tab > check Response Headers
+-->
+
+<IfModule mod_headers.c>
+    <!-- ============================================= -->
+    <!-- ESSENTIAL SECURITY HEADERS -->
+    <!-- ============================================= -->
+    
+    # FORCE HTTPS - Prevents SSL Stripping Attacks
+    # Tells browsers to always use secure HTTPS connections for your domain
+    # max-age=31536000 = 1 year, includeSubDomains = applies to all subdomains
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    
+    # PREVENT MIME TYPE SNIFFING - Stops Content Type Spoofing
+    # Browsers must respect declared content types, cannot guess file types
+    # Critical for preventing malicious uploads disguised as safe files
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # CLICKJACKING PROTECTION - Prevents UI Redress Attacks
+    # Stops other sites from embedding your pages in iframes
+    # SAMEORIGIN = only your domain can frame your content
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # CROSS-SITE SCRIPTING (XSS) PROTECTION
+    # Enables browser's built-in XSS filter and blocks the page if attack detected
+    # 1 = enable filter, mode=block = prevent rendering instead of sanitizing
+    Header always set X-XSS-Protection "1; mode=block"
+    
+
+    <!-- ============================================= -->
+    <!-- PRIVACY & DATA PROTECTION HEADERS -->
+    <!-- ============================================= -->
+    
+    # REFERRER POLICY - Controls Referrer Information Sharing
+    # Limits what information is sent when users navigate to other sites
+    # strict-origin-when-cross-origin = full URL for same-origin, only domain for cross-origin
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # PERMISSIONS POLICY - Controls Browser Feature Access
+    # Disables sensitive browser features that your e-commerce site doesn't need
+    # Prevents malicious scripts from accessing user's device capabilities
+    # geolocation=() = no geolocation access, microphone=() = no mic access, camera=() = no camera access
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    
+
+    <!-- ============================================= -->
+    <!-- CONTENT SECURITY POLICY (CSP) - ADVANCED PROTECTION -->
+    <!-- ============================================= -->
+    
+    # CONTENT SECURITY POLICY - Prevents XSS and Data Injection Attacks
+    # Whitelists trusted sources for loading content, blocks everything else
+    # This is your most powerful defense against content injection attacks
+    Header always set Content-Security-Policy "default-src 'self'; 
+        script-src 'self' https://code.jquery.com https://cdnjs.cloudflare.com https://unpkg.com; 
+        style-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com 'unsafe-inline'; 
+        img-src 'self' data: https:; 
+        font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; 
+        connect-src 'self'"
+    
+    <!-- 
+    CSP EXPLANATION:
+    - default-src 'self': By default, only load resources from your own domain
+    - script-src: Allow scripts from your domain + trusted CDNs (jQuery, Font Awesome)
+    - style-src: Allow CSS from your domain + CDNs + inline styles ('unsafe-inline' required for some frameworks)
+    - img-src: Allow images from your domain, data URIs, and any HTTPS source
+    - font-src: Allow fonts from your domain + Google Fonts CDN
+    - connect-src: Restrict AJAX/fetch requests to your domain only
+    -->
+
+
+    <!-- ============================================= -->
+    <!-- ADDITIONAL SECURITY HEADERS (OPTIONAL BUT RECOMMENDED) -->
+    <!-- ============================================= -->
+    
+    # EXPECT-CT - Certificate Transparency Enforcement
+    # Helps detect misissued SSL certificates for your domain
+    # max-age=86400 = 24 hours, enforce = browser must reject invalid certificates
+    # Header always set Expect-CT "max-age=86400, enforce"
+    
+    # FEATURE POLICY (Legacy - Replaced by Permissions Policy)
+    # Backward compatibility for older browsers
+    # Header always set Feature-Policy "geolocation 'none'; microphone 'none'; camera 'none'"
+    
+
+    <!-- ============================================= -->
+    <!-- CACHE CONTROL & PERFORMANCE HEADERS -->
+    <!-- ============================================= -->
+    
+    # PREVENT CACHING OF SENSITIVE PAGES
+    # Use on login, checkout, and account pages to prevent caching of private data
+    # Header always set Cache-Control "no-store, no-cache, must-revalidate"
+    # Header always set Pragma "no-cache"
+    # Header always set Expires "0"
+    
+
+    <!-- ============================================= -->
+    <!-- CORS HEADERS (If serving cross-origin resources) -->
+    <!-- ============================================= -->
+    
+    # CROSS-ORIGIN RESOURCE SHARING CONTROL
+    # Only needed if you serve resources to other domains
+    # Header always set Access-Control-Allow-Origin "https://trusted-domain.com"
+    # Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    # Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+<!-- ============================================= -->
+<!-- ADDITIONAL APACHE SECURITY DIRECTIVES -->
+<!-- ============================================= -->
+
+<IfModule mod_rewrite.c>
+    # PROTECT SENSITIVE FILES
+    # Prevent access to configuration files, logs, and sensitive data
+    <FilesMatch "\.(env|log|ini|conf|sql|bak|key)$">
+        Require all denied
+    </FilesMatch>
+    
+    # PROTECT .HTACCESS FILE ITSELF
+    <Files ".htaccess">
+        Require all denied
+    </Files>
+</IfModule>
+
+<IfModule mod_security.c>
+    # ENABLE MOD_SECURITY IF AVAILABLE
+    # Web Application Firewall for additional protection
+    SecRuleEngine On
+</IfModule>
+
+<!-- ============================================= -->
+<!-- TROUBLESHOOTING NOTES -->
+<!-- ============================================= -->
+
+<!-- 
+COMMON ISSUES AND SOLUTIONS:
+
+1. BROKEN STYLES/JAVASCRIPT:
+   - Check browser console for CSP violations
+   - Add required domains to CSP directives
+   - Example: If Google Maps needed, add 'https://maps.googleapis.com' to script-src
+
+2. MIXED CONTENT WARNINGS:
+   - Ensure all resources load over HTTPS
+   - Update HTTP links to HTTPS in your HTML
+
+3. IFRAME ISSUES:
+   - If you need to embed content, change X-Frame-Options to "ALLOW-FROM https://trusted-domain.com"
+   - Or remove X-Frame-Options and rely on CSP's frame-ancestors directive
+
+4. FONT LOADING PROBLEMS:
+   - Add font domains to font-src directive
+   - Common: fonts.gstatic.com, use.typekit.net, etc.
+
+TESTING STEPS:
+1. Add headers gradually, test after each one
+2. Use securityheaders.com for compliance score
+3. Test all website functionality after implementation
+4. Monitor browser console for any blocked resources
+-->
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-XSS-Protection "1; mode=block" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
